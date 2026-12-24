@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Jorge Luis Moreno Lara, Software Engineer">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#13233f"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+<pattern id="p" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#1e3a5f" stroke-width="1" opacity=".45"/></pattern>
+</defs>
+<rect width="1200" height="300" rx="18" fill="url(#bg)"/><rect width="1200" height="300" rx="18" fill="url(#p)"/>
+<g font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
+<text x="64" y="108" font-size="48" font-weight="700" fill="#f8fafc">Jorge Luis Moreno Lara</text>
+<rect x="66" y="132" width="120" height="5" rx="2.5" fill="url(#ac)"/>
+<text x="64" y="184" font-size="25" fill="#cbd5e1">Software Engineer · DevOps and Cloud · Full Stack</text>
+<text x="64" y="232" font-size="19" fill="#7dd3fc">jorgemoreno.dev</text>
+</g>
+<g transform="translate(800 62)" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="16">
+<rect width="336" height="176" rx="12" fill="#060b16" stroke="#1e3a5f"/>
+<circle cx="22" cy="22" r="6" fill="#f87171"/><circle cx="42" cy="22" r="6" fill="#fbbf24"/><circle cx="62" cy="22" r="6" fill="#34d399"/>
+<text x="20" y="66" fill="#94a3b8">$ git push origin main</text>
+<text x="20" y="96" fill="#34d399">✓ tests</text><text x="20" y="122" fill="#34d399">✓ security review</text><text x="20" y="148" fill="#34d399">✓ deployed</text>
+</g>
+</svg>
