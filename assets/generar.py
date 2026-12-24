@@ -22,7 +22,7 @@ save('hero',420,lambda c:
     t(40,44,'JORGE LUIS MORENO',11,c['mu'],500,'letter-spacing="3"')+t(860,44,'PORTFOLIO — ©2026',11,c['mu'],500,'letter-spacing="3" text-anchor="end"')
     +big(40,140,'JORGE',c['fg'])+big(40,232,'LUIS',c['fg'])+big(860,330,'MORENO',R,112,'text-anchor="end"')
     +pill(470,80,'Full Stack',c,0)+pill(640,128,'DevOps',c,1)+pill(520,182,'Data',c,2)+pill(690,214,'APIs',c,3)+pill(300,196,'Mobile',c,1.5)
-    +lines(40,300,['Software Engineer · DevOps and Cloud Specialist','IBM Certified · Analysis and Software','Development Technologist'],15,c['mu'])
+    +lines(40,290,['Software Engineer · DevOps','and Cloud Specialist','IBM Certified · Analysis and','Software Development Technologist'],15,c['mu'])
     +f'<rect x="40" y="378" width="820" height="2" fill="{R}"/>'+t(450,406,'jorgemoreno.dev',13,c['fg'],700,'letter-spacing="3" text-anchor="middle"'),
     'Jorge Luis Moreno Lara, Software Engineer, DevOps and Cloud Specialist, IBM Certified')
 save('about',350,lambda c:
