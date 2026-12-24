@@ -1,8 +1,8 @@
 <a href="https://jorgemoreno.dev">
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
-    <img src="assets/hero-light.svg" width="100%" alt="Jorge Luis Moreno Lara — Software Engineer" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/editor-dark.svg" />
+    <img src="assets/editor-light.svg" width="100%" alt="Jorge Luis Moreno Lara — Software Engineer" />
   </picture>
 </p>
 </a>
@@ -14,15 +14,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg" />
-    <img src="assets/about-light.svg" width="100%" alt="About me" />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/experience-dark.svg" />
-    <img src="assets/experience-light.svg" width="100%" alt="Work experience" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/gitlog-dark.svg" />
+    <img src="assets/gitlog-light.svg" width="100%" alt="Career history" />
   </picture>
 </p>
 
@@ -33,7 +26,7 @@
   </picture>
 </p>
 
-## Skills
+## `package.json`
 
 **Languages**<br>
 ![TypeScript](https://img.shields.io/badge/TypeScript-14140f?style=flat-square&logo=typescript&logoColor=ef4444) ![JavaScript](https://img.shields.io/badge/JavaScript-14140f?style=flat-square&logo=javascript&logoColor=ef4444) ![Python](https://img.shields.io/badge/Python-14140f?style=flat-square&logo=python&logoColor=ef4444) ![C#](https://img.shields.io/badge/C%23-14140f?style=flat-square&logo=dotnet&logoColor=ef4444) ![PHP](https://img.shields.io/badge/PHP-14140f?style=flat-square&logo=php&logoColor=ef4444) ![Kotlin](https://img.shields.io/badge/Kotlin-14140f?style=flat-square&logo=kotlin&logoColor=ef4444) ![SQL](https://img.shields.io/badge/SQL-14140f?style=flat-square)
@@ -53,7 +46,7 @@
 **Infrastructure**<br>
 ![Linux](https://img.shields.io/badge/Linux-14140f?style=flat-square&logo=linux&logoColor=ef4444) ![Docker](https://img.shields.io/badge/Docker-14140f?style=flat-square&logo=docker&logoColor=ef4444) ![Nginx](https://img.shields.io/badge/Nginx-14140f?style=flat-square&logo=nginx&logoColor=ef4444) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-14140f?style=flat-square&logo=githubactions&logoColor=ef4444)
 
-## GitHub activity
+## `git status`
 
 Most of my work lives in private repositories.
 

@@ -1,52 +1,65 @@
-# Genera las piezas SVG del perfil en claro y oscuro, con el estilo de jorgemoreno.dev. Uso: python3 assets/generar.py
+# Genera las piezas SVG del perfil (editor, git log y proyectos) en claro y oscuro, con los colores de jorgemoreno.dev. Uso: python3 assets/generar.py
 from xml.sax.saxutils import escape as x
 import os
 D=os.path.dirname(os.path.abspath(__file__))
-T={'light':dict(bg='#f4f4f2',fg='#14140f',mu='#55554e',card='#ffffff',line='#000000',lo='0.10',grid='0.05'),
-   'dark':dict(bg='#0f0f0c',fg='#f4f4f2',mu='#a3a39b',card='#1a1a16',line='#ffffff',lo='0.14',grid='0.06')}
-R='#ef4444';F="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
-def t(a,b,s,size,fill,w=400,extra=''): return f'<text x="{a}" y="{b}" font-size="{size}" font-weight="{w}" fill="{fill}" {extra}>{x(s)}</text>'
-def box(a,b,w,h,c,r=14): return f'<rect x="{a}" y="{b}" width="{w}" height="{h}" rx="{r}" fill="{c["card"]}" stroke="{c["line"]}" stroke-opacity="{c["lo"]}"/>'
-def pill(a,b,s,c,anim): w=len(s)*8+42; return f'<g class="f" style="animation-delay:{anim}s">{box(a,b,w,32,c,16)}<circle cx="{a+18}" cy="{b+16}" r="4" fill="{R}"/>{t(a+30,b+21,s,13,c["fg"],600)}</g>'
-def label(b,s,c): return f'<rect x="40" y="{b-4}" width="36" height="2" fill="{R}"/>'+t(88,b,s,12,R,700,'letter-spacing="3"')
-def lines(a,b,ls,size,fill,lh=22): return ''.join(t(a,b+i*lh,l,size,fill) for i,l in enumerate(ls))
-def save(name,h,body,alt):
+T={'light':dict(bg='#f4f4f2',bar='#e9e9e5',fg='#14140f',mu='#8a8a80',line='#d9d9d3',k='#c81e1e',s='#0f766e',n='#b45309',p='#6d28d9'),
+   'dark':dict(bg='#0f0f0c',bar='#1a1a16',fg='#ecece8',mu='#77776e',line='#2c2c26',k='#f87171',s='#5eead4',n='#fbbf24',p='#c4b5fd')}
+R='#ef4444';M="'JetBrains Mono', 'Fira Code', SFMono-Regular, Consolas, 'DejaVu Sans Mono', monospace"
+def row(a,b,parts,c,size=15):
+    # parts: texto o (color, texto)
+    s=''.join(f'<tspan fill="{c[p[0]]}">{x(p[1])}</tspan>' if isinstance(p,tuple) else x(p) for p in parts)
+    return f'<text x="{a}" y="{b}" font-size="{size}" fill="{c["fg"]}" xml:space="preserve">{s}</text>'
+def window(h,title,c,body):
+    return (f'<rect x="1" y="1" width="898" height="{h-2}" rx="12" fill="{c["bg"]}" stroke="{c["line"]}"/>'
+            f'<path d="M1 13a12 12 0 0 1 12-12h874a12 12 0 0 1 12 12v27H1z" fill="{c["bar"]}"/>'
+            f'<circle cx="24" cy="21" r="6" fill="{R}"/><circle cx="46" cy="21" r="6" fill="#fbbf24"/><circle cx="68" cy="21" r="6" fill="#34d399"/>'
+            f'<rect x="96" y="9" width="{len(title)*9+34}" height="32" rx="6" fill="{c["bg"]}"/><rect x="96" y="9" width="{len(title)*9+34}" height="3" fill="{R}"/>'
+            +row(113,30,[title],c,13)+body)
+def save(name,h,title,body,alt):
     for m,c in T.items():
-        svg=(f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{h}" viewBox="0 0 900 {h}" role="img" aria-label="{x(alt)}" font-family="{F}">'
-         f'<style>.f{{animation:f 5s ease-in-out infinite}}@keyframes f{{50%{{transform:translateY(-6px)}}}}@media(prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>'
-         f'<defs><pattern id="g" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="{c["line"]}" stroke-opacity="{c["grid"]}"/></pattern></defs>'
-         f'<rect width="900" height="{h}" rx="16" fill="{c["bg"]}"/><rect width="900" height="{h}" rx="16" fill="url(#g)"/>{body(c)}</svg>')
-        open(f'{D}/{name}-{m}.svg','w').write(svg)
-big=lambda a,b,s,fill,size=96,extra='': t(a,b,s,size,fill,800,'letter-spacing="-3" '+extra)
-save('hero',420,lambda c:
-    t(40,44,'JORGE LUIS MORENO',11,c['mu'],500,'letter-spacing="3"')+t(860,44,'PORTFOLIO — ©2026',11,c['mu'],500,'letter-spacing="3" text-anchor="end"')
-    +big(40,140,'JORGE',c['fg'])+big(40,232,'LUIS',c['fg'])+big(860,330,'MORENO',R,112,'text-anchor="end"')
-    +pill(470,80,'Full Stack',c,0)+pill(640,128,'DevOps',c,1)+pill(520,182,'Data',c,2)+pill(690,214,'APIs',c,3)+pill(300,196,'Mobile',c,1.5)
-    +lines(40,290,['Software Engineer · DevOps','and Cloud Specialist','IBM Certified · Analysis and','Software Development Technologist'],15,c['mu'])
-    +f'<rect x="40" y="378" width="820" height="2" fill="{R}"/>'+t(450,406,'jorgemoreno.dev',13,c['fg'],700,'letter-spacing="3" text-anchor="middle"'),
-    'Jorge Luis Moreno Lara, Software Engineer, DevOps and Cloud Specialist, IBM Certified')
-save('about',350,lambda c:
-    label(48,'ABOUT ME',c)+''.join(t(40,96+i*34,s,28,c['fg'],800,'letter-spacing="-1"') for i,s in enumerate(['Building enterprise','software for','operations, data and','business processes']))
-    +lines(490,92,['My experience combines backend services, APIs,','administrative interfaces, desktop applications,','Android solutions, relational databases, file','processing, dashboards and reporting.'],15,c['mu'],24)
-    +''.join(t(40+i*140,252,n,34,R,800)+t(40+i*140,270,l,10,c['mu'],600,'letter-spacing="1"') for i,(n,l) in enumerate([('2+','YEARS'),('8+','BUSINESS SOLUTIONS'),('30+','TECHNOLOGIES')]))
-    +f'<rect x="490" y="226" width="3" height="62" fill="{R}"/>'+lines(508,246,['"Software should solve real processes,','not only look good."'],17,c['fg'],24)+t(508,288,'— Jorge Luis Moreno Lara',11,c['mu'],600,'letter-spacing="1"'),
-    'About me: building enterprise software for operations, data and business processes')
-def exp(c):
-    out=label(48,'WORK EXPERIENCE',c)+t(40,86,'A track record building systems.',26,c['fg'],800,'letter-spacing="-1"')
-    for i,(n,fecha,rol,emp,ls) in enumerate([('01','Jan 2025 - Present',['Software Engineer','Backend and Data Systems'],'Discol SAS · Cartagena',['Internal solutions for administrative','processes, operational data and reports.','APIs with Node.js, Express and TypeScript.']),
-        ('02','Sep 2024 - Mar 2025',['Full Stack','Developer Intern'],'Discol SAS · Cartagena',['Interfaces, backend services, data','integrations and internal tools.','Authentication, validations and reports.']),
-        ('03','Jan 2024 - Sep 2024',['Software Developer','Academic and Research'],'SENA · Cartagena',['Academic and institutional solutions with','C#, ASP.NET, React, Node.js and MongoDB.','Access control and election processes.'])]):
-        a=40+i*277; out+=box(a,108,265,218,c)+t(a+18,136,n,16,R,800)+t(a+247,135,fecha,10,c['mu'],500,'text-anchor="end"')+t(a+18,170,rol[0],17,c['fg'],800)+t(a+18,192,rol[1],17,c['fg'],800)+t(a+18,214,emp,11,c['mu'])+lines(a+18,246,ls,11.5,c['mu'],20)
+        open(f'{D}/{name}-{m}.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{h}" viewBox="0 0 900 {h}" role="img" aria-label="{x(alt)}" font-family="{M}">'
+          '<style>.c{animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}@media(prefers-reduced-motion:reduce){.c{animation:none}}</style>'
+          +window(h,title,c,body(c))+'</svg>')
+K=lambda t:('k',t);S=lambda t:('s',t);N=lambda t:('n',t);P=lambda t:('p',t);G=lambda t:('mu',t)
+def hero(c):
+    L=[[G('// jorgemoreno.dev')],
+       [K('const '),P('jorge'),': ',N('Engineer'),' = {'],
+       ['  name:      ',S("'Jorge Luis Moreno Lara'"),','],
+       ['  role:      [',S("'Software Engineer'"),', ',S("'DevOps & Cloud'"),', ',S("'Full Stack'"),'],'],
+       ['  certified: [',S("'IBM'"),', ',S("'Analysis and Software Development'"),'],'],
+       ['  builds:    [',S("'enterprise platforms'"),', ',S("'ERP'"),', ',S("'automation'"),'],'],
+       ['  connects:  [',S("'APIs'"),', ',S("'data'"),', ',S("'AI via MCP'"),'],'],
+       ['  ships:     ',K('async'),' () => ',K('await '),P('deploy'),'({ tests: ',N('true'),', rollback: ',N('true'),' }),'],
+       ['  motto:     ',S('"Software should solve real processes, not only look good."')],
+       ['};']]
+    out=''
+    for i,l in enumerate(L):
+        y=76+i*27; out+=row(24,y,[G(f'{i+1:>2}')],c,13)+row(62,y,l,c)
+    y=76+len(L)*27
+    out+=row(24,y,[G(f'{len(L)+1:>2}')],c,13)+row(62,y,[K('export default '),P('jorge'),';'],c)+f'<rect class="c" x="{62+22*9+2}" y="{y-14}" width="9" height="18" fill="{R}"/>'
+    return out+f'<rect x="1" y="{y+22}" width="898" height="26" fill="{R}"/><text x="16" y="{y+39}" font-size="12" fill="#ffffff">⎇ main   ✓ 0 problems</text><text x="884" y="{y+39}" font-size="12" fill="#ffffff" text-anchor="end">TypeScript · UTF-8</text>'
+save('editor',394,'jorge.ts',hero,'const jorge: Software Engineer, DevOps and Cloud, Full Stack, IBM certified. jorgemoreno.dev')
+def log(c):
+    out=row(24,76,[S('➜ '),P('~/career '),'git log --graph'],c)
+    y=112
+    for h,ref,fecha,rol,emp,desc in [('a1f9c3e','HEAD -> main','Jan 2025 - present','feat: Software Engineer, Backend and Data Systems','Discol SAS · Cartagena','Node.js, Express, TypeScript · internal platforms, data and reports'),
+        ('7be04d2','internship','Sep 2024 - Mar 2025','feat: Full Stack Developer Intern','Discol SAS · Cartagena','Interfaces, APIs, integrations, authentication and validations'),
+        ('3c5a810','origin','Jan 2024 - Sep 2024','init: Software Developer, Academic and Research','SENA · Cartagena','C#, ASP.NET, React, Node.js, MongoDB · access control and elections')]:
+        out+=(f'<circle cx="34" cy="{y-5}" r="6" fill="{R}"/><rect x="33" y="{y+3}" width="2" height="62" fill="{c["line"]}"/>'
+              +row(54,y,[N(h),' (',K(ref),') ',rol],c,14)+row(54,y+22,[G(f'{emp}  ·  {fecha}')],c,12.5)+row(54,y+43,[S('+ '),desc],c,12.5))
+        y+=78
     return out
-save('experience',350,exp,'Work experience: Discol SAS and SENA, Cartagena')
+save('gitlog',340,'career.log',log,'Career: Software Engineer at Discol SAS since 2025; previously intern at Discol SAS and developer at SENA')
 def proy(c):
-    out=label(48,'PROJECTS',c)+t(40,82,'Enterprise systems connected to real data, processes and operations.',15,c['mu'])
-    for i,(k,n,col,ls,tec) in enumerate([('SI','SIGAE','#dc2626',['Administrative platform: accounting,','treasury, payroll and operations with','dashboards, reports and cash flow.'],'Node.js · Express · TypeScript · React · SQL Server'),
-        ('CA','Cash Flow BI','#ea7a1c',['Cash flow indicators and reports','for financial decisions.'],'Power BI · SQL'),
-        ('AC','Access Control','#7c4ddb',['Registration and control of','access for people.'],'C# · .NET · SQL'),
-        ('FI','Field Ops App','#0f9d76',['Mobile app for work in the field,','with data synchronization.'],'Android · Kotlin')]):
-        a=40+(i%2)*416; b=104+(i//2)*196
-        out+=(f'<rect x="{a}" y="{b}" width="404" height="184" rx="14" fill="{col}"/><rect x="{a}" y="{b}" width="404" height="184" rx="14" fill="url(#g)"/>'
-              +t(a+384,b+84,k,76,'#ffffff',800,'text-anchor="end" opacity="0.28"')+t(a+22,b+50,n,24,'#ffffff',800)+lines(a+22,b+86,ls,13,'#ffffff',20)+t(a+22,b+164,tec,11,'#ffffff',600,'opacity="0.85"'))
+    out=''
+    for i,(f,col,desc,tec) in enumerate([('sigae.ts','#ef4444',['Administrative platform: accounting,','treasury, payroll and operations'],['Node','Express','React','SQL Server']),
+        ('cashflow.pbix','#f59e0b',['Cash flow indicators and reports','for financial decisions'],['Power BI','SQL']),
+        ('access.cs','#8b5cf6',['Registration and control of','access for people'],['C#','.NET','SQL']),
+        ('fieldops.kt','#10b981',['Mobile app for field work','with data synchronization'],['Android','Kotlin'])]):
+        a=20+(i%2)*434; b=58+(i//2)*138
+        out+=(f'<rect x="{a}" y="{b}" width="426" height="128" rx="8" fill="none" stroke="{c["line"]}"/><rect x="{a}" y="{b+10}" width="3" height="108" fill="{col}"/>'
+              +f'<circle cx="{a+22}" cy="{b+23}" r="5" fill="{col}"/>'+row(a+36,b+28,[f],c,15)
+              +row(a+18,b+56,[G('/** '+desc[0])],c,12)+row(a+18,b+74,[G(' *  '+desc[1]+' */')],c,12)
+              +row(a+18,b+108,[K('import '),'{ ',S(', '.join(tec)),' }'],c,12))
     return out
-save('projects',500,proy,'Projects: SIGAE, Cash Flow BI, Access Control, Field Ops App')
+save('projects',346,'projects/',proy,'Projects: SIGAE, Cash Flow BI, Access Control, Field Ops App')
