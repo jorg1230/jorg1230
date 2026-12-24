@@ -3,7 +3,7 @@
 <h3 align="center">Software Engineer · DevOps and Cloud · Full Stack</h3>
 
 <p align="center">
-  <a href="https://jorgemoreno-portfolio.web.app/"><img src="https://img.shields.io/badge/Portfolio-Live%20website-0F172A?style=for-the-badge&logo=firebase&logoColor=FFCA28" alt="Portfolio" /></a>
+  <a href="https://jorgemoreno.dev"><img src="https://img.shields.io/badge/Portfolio-jorgemoreno.dev-0F172A?style=for-the-badge&logo=googlechrome&logoColor=38BDF8" alt="Portfolio: jorgemoreno.dev" /></a>
   <a href="https://www.linkedin.com/in/jorge-luis-moreno-94712836b/"><img src="https://img.shields.io/badge/LinkedIn-Jorge%20Luis%20Moreno-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 </p>
 
